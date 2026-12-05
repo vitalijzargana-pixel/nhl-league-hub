@@ -109,7 +109,129 @@ function calendar(){
     ${list.length?"":'<div class="empty">В этом туре матчей нет</div>'}
   </div>`;
 }
-function render(){renderSummary();document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.page===page));document.getElementById("content").innerHTML=page==="standings"?standings():calendar();let ts=document.getElementById("tableSelect");if(ts)ts.onchange=()=>{tableKey=ts.value;render()};let rs=document.getElementById("roundSelect");if(rs)rs.onchange=()=>{roundIndex=Number(rs.value);render()};let p=document.getElementById("prev"),n=document.getElementById("next");if(p)p.onclick=()=>{roundIndex=Math.max(0,roundIndex-1);render()};if(n)n.onclick=()=>{roundIndex=Math.min(matchDays.length-1,roundIndex+1);render()}}
+
+function render(){
+  renderSummary();
+
+  document.querySelectorAll(".tab").forEach(b=>
+    b.classList.toggle("active",b.dataset.page===page)
+  );
+
+  document.getElementById("content").innerHTML=
+    page==="standings"?standings():calendar();
+
+  let ts=document.getElementById("tableSelect");
+  if(ts)ts.onchange=()=>{
+    tableKey=ts.value;
+    render();
+  };
+
+  let rs=document.getElementById("roundSelect");
+  if(rs)rs.onchange=()=>{
+    roundIndex=Number(rs.value);
+    render();
+  };
+
+  let p=document.getElementById("prev");
+  let n=document.getElementById("next");
+
+  if(p)p.onclick=()=>{
+    roundIndex=Math.max(0,roundIndex-1);
+    render();
+  };
+
+  if(n)n.onclick=()=>{
+    roundIndex=Math.min(matchDays.length-1,roundIndex+1);
+    render();
+  };
+
+  document.querySelectorAll("[data-save-match]").forEach(button=>{
+    button.onclick=async()=>{
+      const matchId=button.dataset.saveMatch;
+      const match=games.find(g=>String(g.id)===String(matchId));
+
+      if(!match){
+        alert("Матч не найден");
+        return;
+      }
+
+      const editor=button.closest(".match-editor");
+      const awayGoalsInput=editor.querySelector(".away-goals");
+      const homeGoalsInput=editor.querySelector(".home-goals");
+      const resultTypeInput=editor.querySelector(".result-type");
+      const status=editor.querySelector(".save-status");
+
+      const awayGoals=Number(awayGoalsInput.value);
+      const homeGoals=Number(homeGoalsInput.value);
+      const resultType=resultTypeInput.value;
+
+      if(
+        awayGoalsInput.value.trim()===""||
+        homeGoalsInput.value.trim()===""||
+        !Number.isInteger(awayGoals)||
+        !Number.isInteger(homeGoals)||
+        awayGoals<0||
+        homeGoals<0||
+        awayGoals===homeGoals
+      ){
+        status.textContent="Введите корректный счёт без ничьей";
+        return;
+      }
+
+      if(!["SJS","EDM"].includes(match.away)&&
+         !["SJS","EDM"].includes(match.home)){
+        status.textContent="Этот матч нельзя редактировать";
+        return;
+      }
+
+      const payload={
+        id:String(match.id),
+        away:match.away,
+        home:match.home,
+        awayGoals:awayGoals,
+        homeGoals:homeGoals,
+        resultType:resultType
+      };
+
+      button.disabled=true;
+      status.textContent="Сохранение...";
+
+      try{
+        await fetch(RESULTS_API,{
+          method:"POST",
+          mode:"no-cors",
+          headers:{
+            "Content-Type":"text/plain;charset=utf-8"
+          },
+          body:JSON.stringify(payload)
+        });
+
+        status.textContent="Проверяем сохранение...";
+
+        await new Promise(resolve=>setTimeout(resolve,1200));
+        await loadSharedResults();
+
+        const saved=scoreFor(match);
+
+        if(
+          saved.awayGoals===awayGoals&&
+          saved.homeGoals===homeGoals&&
+          saved.resultType===resultType
+        ){
+          status.textContent="Результат сохранён!";
+        }else{
+          status.textContent="Не удалось подтвердить сохранение. Проверьте подключение.";
+        }
+
+      }catch(error){
+        console.error("Save result error:",error);
+        status.textContent="Ошибка отправки результата";
+      }finally{
+        button.disabled=false;
+      }
+    };
+  });
+}
 
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{page=b.dataset.page;render()});
 
