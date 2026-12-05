@@ -239,44 +239,39 @@ document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{page=b.dataset.page;
 const RESULTS_API = "https://script.google.com/macros/s/AKfycbxFKvmGjbky4cn0xFLjWCwPE3dTRqLY_XeC-1LwJdj9qQNEfosFu40Ce4JPLTz6MWrwWQ/exec";
 
 async function loadSharedResults(){
-  try{
+  let combined = {};
+
+  // Официальные результаты NHL
+  try {
     const response = await fetch("./data/results.json?ts=" + Date.now(), {
       cache: "no-store"
     });
-    if(!response.ok) throw new Error("HTTP " + response.status);
+
+    if (!response.ok) throw new Error("HTTP " + response.status);
+
     const data = await response.json();
-    scores = data.results || {};
-  }catch(error){
+    combined = data.results || {};
+  } catch(error) {
     console.warn("Official NHL results are not available:", error);
   }
 
-  try{
-    await new Promise((resolve, reject) => {
-      const callbackName = "nhlResults_" + Date.now();
-
-      window[callbackName] = data => {
-        delete window[callbackName];
-        if(data && data.results){
-          scores = {...scores, ...data.results};
-        }
-        resolve();
-      };
-
-      const script = document.createElement("script");
-      script.src = RESULTS_API + "?callback=" + callbackName + "&ts=" + Date.now();
-      script.onerror = () => {
-        delete window[callbackName];
-        reject(new Error("Google Apps Script connection failed"));
-      };
-      document.body.appendChild(script);
+  // Ручные результаты NHL 19
+  try {
+    const response = await fetch("./data/manual-results.json?ts=" + Date.now(), {
+      cache: "no-store"
     });
-  }catch(error){
+
+    if (!response.ok) throw new Error("HTTP " + response.status);
+
+    const data = await response.json();
+    combined = {...combined, ...(data.results || {})};
+  } catch(error) {
     console.warn("Manual NHL 19 results are not available:", error);
   }
 
+  scores = combined;
   render();
 }
-
 loadSharedResults();
 setInterval(loadSharedResults,60000);
 
