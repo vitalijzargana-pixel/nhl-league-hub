@@ -1,0 +1,146 @@
+
+name: Enter NHL 19 result
+
+on:
+  workflow_dispatch:
+    inputs:
+      game_date:
+        description: "Дата матча YYYY-MM-DD"
+        required: true
+        type: string
+      manual_team:
+        description: "Наша команда"
+        required: true
+        type: choice
+        options:
+          - SJS
+          - EDM
+      opponent:
+        description: "Код команды соперника"
+        required: true
+        type: string
+      location:
+        description: "Где играла наша команда"
+        required: true
+        type: choice
+        options:
+          - HOME
+          - AWAY
+      goals_for:
+        description: "Шайбы нашей команды"
+        required: true
+        type: number
+      goals_against:
+        description: "Шайбы соперника"
+        required: true
+        type: number
+      result_type:
+        description: "REG — основное время; OT — овертайм/буллиты"
+        required: true
+        type: choice
+        options:
+          - REG
+          - OT
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nhl-results-sync
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Save NHL 19 result
+        env:
+          GAME_DATE: ${{ inputs.game_date }}
+          MANUAL_TEAM: ${{ inputs.manual_team }}
+          OPPONENT: ${{ inputs.opponent }}
+          LOCATION: ${{ inputs.location }}
+          GOALS_FOR: ${{ inputs.goals_for }}
+          GOALS_AGAINST: ${{ inputs.goals_against }}
+          RESULT_TYPE: ${{ inputs.result_type }}
+          GITHUB_ACTOR: ${{ github.actor }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          from datetime import date, datetime, timezone
+
+          root = Path(".")
+          html = (root / "index.html").read_text(encoding="utf-8")
+          marker = "const DB="
+          pos = html.find(marker)
+          if pos < 0:
+              raise RuntimeError("Calendar not found")
+          db, _ = json.JSONDecoder().raw_decode(html[pos + len(marker):])
+
+          d = os.environ["GAME_DATE"]
+          team = os.environ["MANUAL_TEAM"].upper()
+          opp = os.environ["OPPONENT"].upper()
+          location = os.environ["LOCATION"].upper()
+          gf = int(os.environ["GOALS_FOR"])
+          ga = int(os.environ["GOALS_AGAINST"])
+          kind = os.environ["RESULT_TYPE"].upper()
+
+          date.fromisoformat(d)
+          if team not in {"SJS", "EDM"} or team == opp:
+              raise ValueError("Invalid teams")
+          if gf < 0 or ga < 0 or gf == ga:
+              raise ValueError("Invalid score")
+          if kind not in {"REG", "OT"}:
+              raise ValueError("Invalid result type")
+
+          if location == "HOME":
+              away, home = opp, team
+              away_goals, home_goals = ga, gf
+          elif location == "AWAY":
+              away, home = team, opp
+              away_goals, home_goals = gf, ga
+          else:
+              raise ValueError("Invalid location")
+
+          matches = [
+              g for g in db["games"]
+              if g.get("date") == d
+              and g.get("away") == away
+              and g.get("home") == home
+          ]
+          if len(matches) != 1:
+              raise ValueError("No unique matching fixture in calendar")
+
+          path = root / "data" / "results.json"
+          store = json.loads(path.read_text(encoding="utf-8"))
+          today = datetime.now(timezone.utc).date().isoformat()
+          game = matches[0]
+
+          store.setdefault("results", {})[game["id"]] = {
+              "awayGoals": away_goals,
+              "homeGoals": home_goals,
+              "resultType": kind,
+              "source": "Manual NHL 19",
+              "updatedAt": today,
+              "enteredBy": os.environ["GITHUB_ACTOR"]
+          }
+          store["updatedAt"] = today
+          path.write_text(
+              json.dumps(store, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8"
+          )
+          print("Saved result:", game["id"], away, away_goals, "-", home_goals, home)
+
+          PY
+
+      - name: Commit shared result
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Record NHL 19 result"
+          file_pattern: data/results.json
