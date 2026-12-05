@@ -43,15 +43,45 @@ function render(){renderSummary();document.querySelectorAll(".tab").forEach(b=>b
 
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{page=b.dataset.page;render()});
 
+
+const RESULTS_API = "https://script.google.com/macros/s/AKfycbxFKvmGjbky4cn0xFLjWCwPE3dTRqLY_XeC-1LwJdj9qQNEfosFu40Ce4JPLTz6MWrwWQ/exec";
+
 async function loadSharedResults(){
   try{
-    const response=await fetch("./data/results.json?ts="+Date.now(),{cache:"no-store"});
-    if(!response.ok) throw new Error("HTTP "+response.status);
-    const data=await response.json();
-    scores=data.results||{};
+    const response = await fetch("./data/results.json?ts=" + Date.now(), {
+      cache: "no-store"
+    });
+    if(!response.ok) throw new Error("HTTP " + response.status);
+    const data = await response.json();
+    scores = data.results || {};
   }catch(error){
-    console.warn("Shared NHL results are not available yet:",error);
+    console.warn("Official NHL results are not available:", error);
   }
+
+  try{
+    await new Promise((resolve, reject) => {
+      const callbackName = "nhlResults_" + Date.now();
+
+      window[callbackName] = data => {
+        delete window[callbackName];
+        if(data && data.results){
+          scores = {...scores, ...data.results};
+        }
+        resolve();
+      };
+
+      const script = document.createElement("script");
+      script.src = RESULTS_API + "?callback=" + callbackName + "&ts=" + Date.now();
+      script.onerror = () => {
+        delete window[callbackName];
+        reject(new Error("Google Apps Script connection failed"));
+      };
+      document.body.appendChild(script);
+    });
+  }catch(error){
+    console.warn("Manual NHL 19 results are not available:", error);
+  }
+
   render();
 }
 
