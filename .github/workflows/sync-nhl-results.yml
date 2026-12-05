@@ -1,0 +1,31 @@
+name: Sync NHL results
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nhl-results-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Fetch completed games from NHL API
+        run: python scripts/sync_nhl_results.py
+      - name: Commit shared results
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Update official NHL results"
+          file_pattern: data/results.json
