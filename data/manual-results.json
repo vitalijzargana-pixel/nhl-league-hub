@@ -1,1 +1,11 @@
-{}
+{
+  "results": {
+    "20262027-0005": {
+      "awayGoals": 1,
+      "homeGoals": 6,
+      "resultType": "REG",
+      "source": "Manual NHL 19",
+      "updatedAt": "2026-12-05T21:49:03.309Z"
+    }
+  }
+}
