@@ -13,6 +13,14 @@ main{max-width:1160px;margin:22px auto;padding:0 18px 48px}.summary{display:grid
 .tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;min-width:690px}th,td{padding:10px 11px;text-align:center;border-bottom:1px solid #223750;white-space:nowrap}th{font-size:10px;letter-spacing:.8px;color:var(--muted);background:#0a1726;text-transform:uppercase}td.team{text-align:left;font-weight:700}.teamcell{display:flex;align-items:center;gap:10px;min-width:170px}.table-logo{width:34px;height:34px;flex:0 0 34px;border-radius:0;background:transparent;display:grid;place-items:center;padding:0;box-shadow:none}.table-logo img{width:100%;height:100%;object-fit:contain}.table-fallback{display:none;color:#edf5ff;font-size:9px;font-weight:900}.teamname{display:block}.teamname small{display:block;color:var(--gold);font-size:10px;font-weight:500}.rank{color:var(--muted);width:38px}.pts{font-weight:900;color:var(--ice)}tr:last-child td{border-bottom:0}tr:hover td{background:#172c43}.pos{color:var(--green)}.neg{color:#ff9898}
 footer{max-width:1160px;margin:auto;padding:0 18px 24px;text-align:center;color:#7189a4;font-size:10px}
 @media(max-width:680px){header{padding:18px 13px 0}main{padding:0 13px 35px;margin-top:15px}h1{font-size:17px}.summary{gap:7px}.metric{padding:10px}.metric b{font-size:18px}.metric span{font-size:10px}.matches{grid-template-columns:1fr;gap:8px}.match{min-height:92px;padding:9px 12px;grid-template-columns:1fr 62px 1fr}.logo-wrap{width:59px;height:59px}.score{font-size:22px}.panel{padding:12px}.tab{padding:9px 12px}.teamcell{gap:7px;min-width:155px}.table-logo{width:30px;height:30px;flex-basis:30px}}
+
+.match-editor{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid #263e59}
+.match-editor input{width:62px;padding:9px 6px;text-align:center;font:inherit;font-weight:800;color:#edf5ff;background:#0a1828;border:1px solid #385575;border-radius:8px}
+.match-editor select{min-width:145px;padding:9px 8px}
+.match-editor button{background:#1b4d76;border-color:#3e8bc4;font-weight:700}
+.match-editor button:disabled{opacity:.55;cursor:wait}
+.match-editor .save-status{width:100%;text-align:center;font-size:11px;color:#8ea5bf}
+@media(max-width:680px){.match-editor{gap:6px}.match-editor input{width:55px}.match-editor select{min-width:125px;flex:1}}
 </style></head><body>
 <header><div class="head"><div class="shield">NHL</div><div><h1>NHL LEAGUE HUB</h1><div class="season">СЕЗОН 2026 / 2027</div></div></div>
 <nav><button class="tab active" data-page="standings">Турнирные таблицы</button><button class="tab" data-page="calendar">Календарь</button></nav></header>
@@ -38,7 +46,69 @@ function sortRows(a){return a.sort((x,y)=>y.PTS-x.PTS||(y.W+y.OTW)-(x.W+x.OTW)||
 function renderSummary(){let finished=games.filter(done).length;document.getElementById("summary").innerHTML=`<div class="metric"><b>${games.length.toLocaleString("ru-RU")}</b><span>Матчей в календаре</span></div><div class="metric"><b>${finished}</b><span>Результатов внесено</span></div><div class="metric"><b>${teams.length}</b><span>Команд NHL</span></div>`}
 function standings(){let rows=calc(),grp=groups.find(x=>x[0]===tableKey);return `<div class="panel"><h2>Турнирная таблица</h2><div class="toolbar"><select id="tableSelect">${groups.map(g=>`<option value="${g[0]}" ${g[0]===tableKey?"selected":""}>${g[0]}</option>`).join("")}</select></div><div class="tablewrap"><table><thead><tr><th>#</th><th style="text-align:left">Команда</th><th>GP</th><th>W</th><th>OTW</th><th>OTL</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>PTS</th></tr></thead><tbody>${sortRows(rows.filter(grp[1])).map((r,i)=>`<tr><td class="rank">${i+1}</td><td class="team"><span class="teamcell"><span class="table-logo"><img src="https://assets.nhle.com/logos/nhl/svg/${r.code}_dark.svg" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><span class="table-fallback">${r.code}</span></span><span class="teamname">${r.name}</span></span></td><td>${r.GP}</td><td>${r.W}</td><td>${r.OTW}</td><td>${r.OTL}</td><td>${r.L}</td><td>${r.GF}</td><td>${r.GA}</td><td class="${r.GD>0?"pos":r.GD<0?"neg":""}">${r.GD>0?"+":""}${r.GD}</td><td class="pts">${r.PTS}</td></tr>`).join("")}</tbody></table></div></div>`}
 function logo(code){let t=teamMap[code];let url=`https://assets.nhle.com/logos/nhl/svg/${code}_dark.svg`;return `<div class="side"><div class="logo-wrap"><img class="logo" src="${url}" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="fallback">${code}</span></div></div>`}
-function calendar(){let day=matchDays[roundIndex]||matchDays[0],list=games.filter(g=>g.date===day);return `<div class="panel"><div class="toolbar"><div class="roundnav"><button id="prev" aria-label="Предыдущий тур">‹</button><div class="roundname">ТУР ${String(roundIndex+1).padStart(2,"0")}</div><button id="next" aria-label="Следующий тур">›</button></div><select id="roundSelect">${matchDays.map((d,i)=>`<option value="${i}" ${i===roundIndex?"selected":""}>Тур ${String(i+1).padStart(2,"0")}</option>`).join("")}</select></div><div class="matches">${list.map(g=>{let s=scoreFor(g),has=Number.isInteger(s.awayGoals)&&Number.isInteger(s.homeGoals);return `<div class="match">${logo(g.away)}<div class="score ${has?"":"blank"}">${has?`${s.awayGoals} : ${s.homeGoals}`:"— : —"}</div>${logo(g.home)}</div>`}).join("")}</div>${list.length?"":'<div class="empty">В этом туре матчей нет</div>'}</div>`}
+
+function calendar(){
+  let day=matchDays[roundIndex]||matchDays[0];
+  let list=games.filter(g=>g.date===day);
+
+  return `<div class="panel">
+    <div class="toolbar">
+      <div class="roundnav">
+        <button id="prev" aria-label="Предыдущий тур">‹</button>
+        <div class="roundname">ТУР ${String(roundIndex+1).padStart(2,"0")}</div>
+        <button id="next" aria-label="Следующий тур">›</button>
+      </div>
+      <select id="roundSelect">
+        ${matchDays.map((d,i)=>`<option value="${i}" ${i===roundIndex?"selected":""}>Тур ${String(i+1).padStart(2,"0")}</option>`).join("")}
+      </select>
+    </div>
+
+    <div class="matches">
+      ${list.map(g=>{
+        let s=scoreFor(g);
+        let has=Number.isInteger(s.awayGoals)&&Number.isInteger(s.homeGoals);
+        let editable=g.away==="SJS"||g.home==="SJS"||g.away==="EDM"||g.home==="EDM";
+
+        if(editable){
+          return `<div class="match">
+            ${logo(g.away)}
+            <div class="score ${has?"":"blank"}">${has?`${s.awayGoals} : ${s.homeGoals}`:"— : —"}</div>
+            ${logo(g.home)}
+
+            <div class="match-editor">
+              <input type="number" min="0" step="1"
+                class="away-goals" placeholder="Гости"
+                value="${has?s.awayGoals:""}">
+
+              <span>:</span>
+
+              <input type="number" min="0" step="1"
+                class="home-goals" placeholder="Хозяева"
+                value="${has?s.homeGoals:""}">
+
+              <select class="result-type">
+                <option value="REG" ${s.resultType==="REG"?"selected":""}>Регламент</option>
+                <option value="OT" ${s.resultType==="OT"?"selected":""}>Овертайм</option>
+                <option value="SO" ${s.resultType==="SO"?"selected":""}>Буллиты</option>
+              </select>
+
+              <button type="button" data-save-match="${g.id}">Сохранить</button>
+              <div class="save-status">Ручной ввод результата</div>
+            </div>
+          </div>`;
+        }
+
+        return `<div class="match">
+          ${logo(g.away)}
+          <div class="score ${has?"":"blank"}">${has?`${s.awayGoals} : ${s.homeGoals}`:"— : —"}</div>
+          ${logo(g.home)}
+        </div>`;
+      }).join("")}
+    </div>
+
+    ${list.length?"":'<div class="empty">В этом туре матчей нет</div>'}
+  </div>`;
+}
 function render(){renderSummary();document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.page===page));document.getElementById("content").innerHTML=page==="standings"?standings():calendar();let ts=document.getElementById("tableSelect");if(ts)ts.onchange=()=>{tableKey=ts.value;render()};let rs=document.getElementById("roundSelect");if(rs)rs.onchange=()=>{roundIndex=Number(rs.value);render()};let p=document.getElementById("prev"),n=document.getElementById("next");if(p)p.onclick=()=>{roundIndex=Math.max(0,roundIndex-1);render()};if(n)n.onclick=()=>{roundIndex=Math.min(matchDays.length-1,roundIndex+1);render()}}
 
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{page=b.dataset.page;render()});
