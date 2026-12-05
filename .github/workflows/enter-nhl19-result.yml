@@ -1,0 +1,82 @@
+
+name: Enter NHL 19 result
+
+on:
+  workflow_dispatch:
+    inputs:
+      game_id:
+        description: "Fixture ID from the NHL calendar"
+        required: true
+        type: string
+      away_goals:
+        description: "Away team goals"
+        required: true
+        type: number
+      home_goals:
+        description: "Home team goals"
+        required: true
+        type: number
+      result_type:
+        description: "REG or OT (including shootout)"
+        required: true
+        type: choice
+        options:
+          - REG
+          - OT
+
+permissions:
+  contents: write
+
+jobs:
+  save-result:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Save NHL 19 result
+        env:
+          GAME_ID: ${{ inputs.game_id }}
+          AWAY_GOALS: ${{ inputs.away_goals }}
+          HOME_GOALS: ${{ inputs.home_goals }}
+          RESULT_TYPE: ${{ inputs.result_type }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+
+          path = "data/results.json"
+          with open(path, "r", encoding="utf-8") as f:
+              data = json.load(f)
+
+          game_id = os.environ["GAME_ID"].strip()
+          result_type = os.environ["RESULT_TYPE"].strip()
+          away = int(os.environ["AWAY_GOALS"])
+          home = int(os.environ["HOME_GOALS"])
+
+          if not game_id:
+              raise SystemExit("Game ID is required")
+          if away < 0 or home < 0:
+              raise SystemExit("Goals cannot be negative")
+          if result_type not in ("REG", "OT"):
+              raise SystemExit("Invalid result type")
+
+          data.setdefault("results", {})[game_id] = {
+              "awayGoals": away,
+              "homeGoals": home,
+              "resultType": result_type,
+              "source": "NHL 19",
+              "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%d")
+          }
+          data["updatedAt"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+          with open(path, "w", encoding="utf-8") as f:
+              json.dump(data, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+          PY
+
+      - name: Commit result
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Add NHL 19 game result"
+          file_pattern: data/results.json
