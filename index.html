@@ -242,11 +242,7 @@ status.textContent = "Результат сохранён!";
 
 await new Promise(resolve => setTimeout(resolve, 1000));
 await loadSharedResults();
-        }else{
-          status.textContent="Не удалось подтвердить сохранение. Проверьте подключение.";
-        }
-
-      }catch(error){
+        }catch(error){
         console.error("Save result error:",error);
         status.textContent="Ошибка отправки результата";
       }finally{
