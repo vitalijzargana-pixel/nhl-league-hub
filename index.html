@@ -197,28 +197,51 @@ function render(){
       status.textContent="Сохранение...";
 
       try{
-        await fetch(RESULTS_API,{
-          method:"POST",
-          mode:"no-cors",
-          headers:{
-            "Content-Type":"text/plain;charset=utf-8"
-          },
-          body:JSON.stringify(payload)
-        });
+        await new Promise((resolve, reject) => {
+  const callbackName = "nhlSave_" + Date.now();
 
-        status.textContent="Проверяем сохранение...";
+  const timeout = setTimeout(() => {
+    delete window[callbackName];
+    reject(new Error("Save timeout"));
+  }, 15000);
 
-        await new Promise(resolve=>setTimeout(resolve,1200));
-        await loadSharedResults();
+  window[callbackName] = data => {
+    clearTimeout(timeout);
+    delete window[callbackName];
 
-        const saved=scoreFor(match);
+    if (data && data.success) {
+      resolve(data);
+    } else {
+      reject(new Error(data?.error || "Save failed"));
+    }
+  };
 
-        if(
-          saved.awayGoals===awayGoals&&
-          saved.homeGoals===homeGoals&&
-          saved.resultType===resultType
-        ){
-          status.textContent="Результат сохранён!";
+  const params = new URLSearchParams({
+    action: "save",
+    callback: callbackName,
+    id: payload.id,
+    away: payload.away,
+    home: payload.home,
+    awayGoals: payload.awayGoals,
+    homeGoals: payload.homeGoals,
+    resultType: payload.resultType
+  });
+
+  const script = document.createElement("script");
+  script.src = RESULTS_API + "?" + params.toString();
+  script.onerror = () => {
+    clearTimeout(timeout);
+    delete window[callbackName];
+    reject(new Error("Apps Script connection failed"));
+  };
+
+  document.body.appendChild(script);
+});
+
+status.textContent = "Результат сохранён!";
+
+await new Promise(resolve => setTimeout(resolve, 1000));
+await loadSharedResults();
         }else{
           status.textContent="Не удалось подтвердить сохранение. Проверьте подключение.";
         }
