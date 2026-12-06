@@ -1,6 +1,6 @@
 {
   "season": "20262027",
-  "updatedAt": "2026-12-05",
+  "updatedAt": "2026-12-06",
   "results": {
     "20262027-0002": {
       "awayGoals": 1,
@@ -3112,7 +3112,7 @@
       "resultType": "REG",
       "source": "NHL API",
       "nhlGameId": 2026020448,
-      "updatedAt": "2026-12-05"
+      "updatedAt": "2026-12-06"
     },
     "20262027-0455": {
       "awayGoals": 5,
@@ -3120,7 +3120,7 @@
       "resultType": "REG",
       "source": "NHL API",
       "nhlGameId": 2026020449,
-      "updatedAt": "2026-12-05"
+      "updatedAt": "2026-12-06"
     },
     "20262027-0451": {
       "awayGoals": 4,
@@ -3128,7 +3128,7 @@
       "resultType": "REG",
       "source": "NHL API",
       "nhlGameId": 2026020450,
-      "updatedAt": "2026-12-05"
+      "updatedAt": "2026-12-06"
     },
     "20262027-0449": {
       "awayGoals": 3,
@@ -3136,7 +3136,7 @@
       "resultType": "REG",
       "source": "NHL API",
       "nhlGameId": 2026020453,
-      "updatedAt": "2026-12-05"
+      "updatedAt": "2026-12-06"
     },
     "20262027-0456": {
       "awayGoals": 3,
@@ -3144,7 +3144,7 @@
       "resultType": "REG",
       "source": "NHL API",
       "nhlGameId": 2026020452,
-      "updatedAt": "2026-12-05"
+      "updatedAt": "2026-12-06"
     },
     "20262027-0450": {
       "awayGoals": 0,
@@ -3152,7 +3152,7 @@
       "resultType": "REG",
       "source": "NHL API",
       "nhlGameId": 2026020454,
-      "updatedAt": "2026-12-05"
+      "updatedAt": "2026-12-06"
     },
     "20262027-0448": {
       "awayGoals": 4,
@@ -3160,7 +3160,7 @@
       "resultType": "REG",
       "source": "NHL API",
       "nhlGameId": 2026020455,
-      "updatedAt": "2026-12-05"
+      "updatedAt": "2026-12-06"
     },
     "20262027-0452": {
       "awayGoals": 3,
@@ -3168,7 +3168,7 @@
       "resultType": "REG",
       "source": "NHL API",
       "nhlGameId": 2026020457,
-      "updatedAt": "2026-12-05"
+      "updatedAt": "2026-12-06"
     },
     "20262027-0458": {
       "awayGoals": 1,
@@ -3176,7 +3176,7 @@
       "resultType": "REG",
       "source": "NHL API",
       "nhlGameId": 2026020458,
-      "updatedAt": "2026-12-05"
+      "updatedAt": "2026-12-06"
     },
     "20262027-0454": {
       "awayGoals": 5,
@@ -3184,7 +3184,7 @@
       "resultType": "REG",
       "source": "NHL API",
       "nhlGameId": 2026020459,
-      "updatedAt": "2026-12-05"
+      "updatedAt": "2026-12-06"
     },
     "20262027-0461": {
       "awayGoals": 0,
@@ -3192,7 +3192,7 @@
       "resultType": "REG",
       "source": "NHL API",
       "nhlGameId": 2026020461,
-      "updatedAt": "2026-12-05"
+      "updatedAt": "2026-12-06"
     },
     "20262027-0460": {
       "awayGoals": 6,
@@ -3200,7 +3200,7 @@
       "resultType": "REG",
       "source": "NHL API",
       "nhlGameId": 2026020462,
-      "updatedAt": "2026-12-05"
+      "updatedAt": "2026-12-06"
     },
     "20262027-0462": {
       "awayGoals": 4,
@@ -3208,7 +3208,47 @@
       "resultType": "REG",
       "source": "NHL API",
       "nhlGameId": 2026020463,
-      "updatedAt": "2026-12-05"
+      "updatedAt": "2026-12-06"
+    },
+    "20262027-0467": {
+      "awayGoals": 3,
+      "homeGoals": 6,
+      "resultType": "REG",
+      "source": "NHL API",
+      "nhlGameId": 2026020464,
+      "updatedAt": "2026-12-06"
+    },
+    "20262027-0468": {
+      "awayGoals": 2,
+      "homeGoals": 4,
+      "resultType": "REG",
+      "source": "NHL API",
+      "nhlGameId": 2026020465,
+      "updatedAt": "2026-12-06"
+    },
+    "20262027-0464": {
+      "awayGoals": 2,
+      "homeGoals": 1,
+      "resultType": "REG",
+      "source": "NHL API",
+      "nhlGameId": 2026020466,
+      "updatedAt": "2026-12-06"
+    },
+    "20262027-0469": {
+      "awayGoals": 7,
+      "homeGoals": 4,
+      "resultType": "REG",
+      "source": "NHL API",
+      "nhlGameId": 2026020467,
+      "updatedAt": "2026-12-06"
+    },
+    "20262027-0475": {
+      "awayGoals": 10,
+      "homeGoals": 3,
+      "resultType": "REG",
+      "source": "NHL API",
+      "nhlGameId": 2026020468,
+      "updatedAt": "2026-12-06"
     }
   }
 }
