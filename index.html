@@ -202,12 +202,16 @@ function render(){
 
   const timeout = setTimeout(() => {
     delete window[callbackName];
-    reject(new Error("Save timeout"));
+    if (script) script.remove();
+    reject(new Error("Apps Script не ответил за 15 секунд"));
   }, 15000);
+
+  let script;
 
   window[callbackName] = data => {
     clearTimeout(timeout);
     delete window[callbackName];
+    if (script) script.remove();
 
     if (data && data.success) {
       resolve(data);
@@ -227,12 +231,13 @@ function render(){
     resultType: payload.resultType
   });
 
-  const script = document.createElement("script");
+  script = document.createElement("script");
   script.src = RESULTS_API + "?" + params.toString();
   script.onerror = () => {
     clearTimeout(timeout);
     delete window[callbackName];
-    reject(new Error("Apps Script connection failed"));
+    script.remove();
+    reject(new Error("Не удалось подключиться к Apps Script"));
   };
 
   document.body.appendChild(script);
@@ -243,8 +248,8 @@ status.textContent = "Результат сохранён!";
 await new Promise(resolve => setTimeout(resolve, 1000));
 await loadSharedResults();
         }catch(error){
-        console.error("Save result error:",error);
-        status.textContent="Ошибка отправки результата";
+        console.error("Save result error:", error);
+        status.textContent = "Ошибка: " + (error && error.message ? error.message : String(error));
       }finally{
         button.disabled=false;
       }
