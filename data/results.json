@@ -1,6 +1,6 @@
 {
   "season": "20262027",
-  "updatedAt": "2026-12-19",
+  "updatedAt": "2026-12-20",
   "results": {
     "20262027-0002": {
       "awayGoals": 1,
@@ -3824,7 +3824,7 @@
       "resultType": "REG",
       "source": "NHL API",
       "nhlGameId": 2026020551,
-      "updatedAt": "2026-12-19"
+      "updatedAt": "2026-12-20"
     },
     "20262027-0552": {
       "awayGoals": 3,
@@ -3832,7 +3832,7 @@
       "resultType": "OT",
       "source": "NHL API",
       "nhlGameId": 2026020552,
-      "updatedAt": "2026-12-19"
+      "updatedAt": "2026-12-20"
     },
     "20262027-0555": {
       "awayGoals": 3,
@@ -3840,7 +3840,7 @@
       "resultType": "OT",
       "source": "NHL API",
       "nhlGameId": 2026020554,
-      "updatedAt": "2026-12-19"
+      "updatedAt": "2026-12-20"
     },
     "20262027-0554": {
       "awayGoals": 4,
@@ -3848,7 +3848,7 @@
       "resultType": "REG",
       "source": "NHL API",
       "nhlGameId": 2026020555,
-      "updatedAt": "2026-12-19"
+      "updatedAt": "2026-12-20"
     },
     "20262027-0556": {
       "awayGoals": 3,
@@ -3856,7 +3856,7 @@
       "resultType": "OT",
       "source": "NHL API",
       "nhlGameId": 2026020556,
-      "updatedAt": "2026-12-19"
+      "updatedAt": "2026-12-20"
     },
     "20262027-0558": {
       "awayGoals": 1,
@@ -3864,7 +3864,7 @@
       "resultType": "REG",
       "source": "NHL API",
       "nhlGameId": 2026020553,
-      "updatedAt": "2026-12-19"
+      "updatedAt": "2026-12-20"
     },
     "20262027-0551": {
       "awayGoals": 0,
@@ -3872,7 +3872,7 @@
       "resultType": "REG",
       "source": "NHL API",
       "nhlGameId": 2026020558,
-      "updatedAt": "2026-12-19"
+      "updatedAt": "2026-12-20"
     },
     "20262027-0561": {
       "awayGoals": 5,
@@ -3880,7 +3880,7 @@
       "resultType": "REG",
       "source": "NHL API",
       "nhlGameId": 2026020560,
-      "updatedAt": "2026-12-19"
+      "updatedAt": "2026-12-20"
     },
     "20262027-0564": {
       "awayGoals": 5,
@@ -3888,7 +3888,7 @@
       "resultType": "REG",
       "source": "NHL API",
       "nhlGameId": 2026020561,
-      "updatedAt": "2026-12-19"
+      "updatedAt": "2026-12-20"
     },
     "20262027-0562": {
       "awayGoals": 2,
@@ -3896,7 +3896,7 @@
       "resultType": "REG",
       "source": "NHL API",
       "nhlGameId": 2026020562,
-      "updatedAt": "2026-12-19"
+      "updatedAt": "2026-12-20"
     },
     "20262027-0566": {
       "awayGoals": 4,
@@ -3904,7 +3904,7 @@
       "resultType": "OT",
       "source": "NHL API",
       "nhlGameId": 2026020563,
-      "updatedAt": "2026-12-19"
+      "updatedAt": "2026-12-20"
     },
     "20262027-0563": {
       "awayGoals": 3,
@@ -3912,7 +3912,7 @@
       "resultType": "OT",
       "source": "NHL API",
       "nhlGameId": 2026020559,
-      "updatedAt": "2026-12-19"
+      "updatedAt": "2026-12-20"
     },
     "20262027-0559": {
       "awayGoals": 2,
@@ -3920,7 +3920,7 @@
       "resultType": "REG",
       "source": "NHL API",
       "nhlGameId": 2026020564,
-      "updatedAt": "2026-12-19"
+      "updatedAt": "2026-12-20"
     },
     "20262027-0560": {
       "awayGoals": 4,
@@ -3928,7 +3928,7 @@
       "resultType": "OT",
       "source": "NHL API",
       "nhlGameId": 2026020565,
-      "updatedAt": "2026-12-19"
+      "updatedAt": "2026-12-20"
     },
     "20262027-0565": {
       "awayGoals": 3,
@@ -3936,7 +3936,7 @@
       "resultType": "OT",
       "source": "NHL API",
       "nhlGameId": 2026020566,
-      "updatedAt": "2026-12-19"
+      "updatedAt": "2026-12-20"
     },
     "20262027-0567": {
       "awayGoals": 2,
@@ -3944,7 +3944,7 @@
       "resultType": "REG",
       "source": "NHL API",
       "nhlGameId": 2026020567,
-      "updatedAt": "2026-12-19"
+      "updatedAt": "2026-12-20"
     },
     "20262027-0568": {
       "awayGoals": 1,
@@ -3952,7 +3952,7 @@
       "resultType": "REG",
       "source": "NHL API",
       "nhlGameId": 2026020568,
-      "updatedAt": "2026-12-19"
+      "updatedAt": "2026-12-20"
     }
   }
 }
