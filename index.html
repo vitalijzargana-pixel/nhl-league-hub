@@ -31,7 +31,7 @@ const DB={"teams":[{"code":"ANA","name":"Anaheim Ducks","conference":"Western","
 const teams=DB.teams, games=DB.games;
 const teamMap=Object.fromEntries(teams.map(t=>[t.code,t]));
 let scores={};
-let page="standings", tableKey="NHL", roundIndex=0;
+let page="standings", tableKey="NHL", roundIndex=0, standingsRound="current";
 const groups=[
 ["NHL",t=>true],["Eastern Conference",t=>t.conference==="Eastern"],["Western Conference",t=>t.conference==="Western"],
 ["Atlantic Division",t=>t.division==="Atlantic"],["Metropolitan Division",t=>t.division==="Metropolitan"],
@@ -39,12 +39,12 @@ const groups=[
 const matchDays=[...new Set(games.map(g=>g.date))].sort();
 function scoreFor(g){return scores[g.id]||{awayGoals:g.awayGoals,homeGoals:g.homeGoals};}
 function done(g){let s=scoreFor(g);return Number.isInteger(s.awayGoals)&&Number.isInteger(s.homeGoals)&&s.resultType}
-function calc(){let rows=teams.map(t=>({...t,GP:0,W:0,OTW:0,OTL:0,L:0,GF:0,GA:0,GD:0,PTS:0})),m=Object.fromEntries(rows.map(r=>[r.code,r]));
-games.forEach(g=>{let s=scoreFor(g);if(!Number.isInteger(s.awayGoals)||!Number.isInteger(s.homeGoals)||!s.resultType)return;let a=m[g.away],h=m[g.home];if(!a||!h)return;a.GP++;h.GP++;a.GF+=s.awayGoals;a.GA+=s.homeGoals;h.GF+=s.homeGoals;h.GA+=s.awayGoals;let win=s.awayGoals>s.homeGoals?a:h,lose=win===a?h:a;if(s.resultType==="REG"){win.W++;lose.L++}else{win.OTW++;lose.OTL++}win.PTS+=2;lose.PTS+=s.resultType==="REG"?0:1});
+function calc(untilDate=null){let rows=teams.map(t=>({...t,GP:0,W:0,OTW:0,OTL:0,L:0,GF:0,GA:0,GD:0,PTS:0})),m=Object.fromEntries(rows.map(r=>[r.code,r]));
+games.forEach(g=>{if(untilDate&&g.date>untilDate)return;let s=scoreFor(g);if(!Number.isInteger(s.awayGoals)||!Number.isInteger(s.homeGoals)||!s.resultType)return;let a=m[g.away],h=m[g.home];if(!a||!h)return;a.GP++;h.GP++;a.GF+=s.awayGoals;a.GA+=s.homeGoals;h.GF+=s.homeGoals;h.GA+=s.awayGoals;let win=s.awayGoals>s.homeGoals?a:h,lose=win===a?h:a;if(s.resultType==="REG"){win.W++;lose.L++}else{win.OTW++;lose.OTL++}win.PTS+=2;lose.PTS+=s.resultType==="REG"?0:1});
 rows.forEach(r=>r.GD=r.GF-r.GA);return rows}
 function sortRows(a){return a.sort((x,y)=>y.PTS-x.PTS||(y.W+y.OTW)-(x.W+x.OTW)||y.GD-x.GD||y.GF-x.GF||x.name.localeCompare(y.name))}
 function renderSummary(){let finished=games.filter(done).length;document.getElementById("summary").innerHTML=`<div class="metric"><b>${games.length.toLocaleString("ru-RU")}</b><span>Матчей в календаре</span></div><div class="metric"><b>${finished}</b><span>Результатов внесено</span></div><div class="metric"><b>${teams.length}</b><span>Команд NHL</span></div>`}
-function standings(){let rows=calc(),grp=groups.find(x=>x[0]===tableKey);return `<div class="panel"><h2>Турнирная таблица</h2><div class="toolbar"><select id="tableSelect">${groups.map(g=>`<option value="${g[0]}" ${g[0]===tableKey?"selected":""}>${g[0]}</option>`).join("")}</select></div><div class="tablewrap"><table><thead><tr><th>#</th><th style="text-align:left">Команда</th><th>GP</th><th>W</th><th>OTW</th><th>OTL</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>PTS</th></tr></thead><tbody>${sortRows(rows.filter(grp[1])).map((r,i)=>`<tr><td class="rank">${i+1}</td><td class="team"><span class="teamcell"><span class="table-logo"><img src="https://assets.nhle.com/logos/nhl/svg/${r.code}_dark.svg" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><span class="table-fallback">${r.code}</span></span><span class="teamname">${r.name}</span></span></td><td>${r.GP}</td><td>${r.W}</td><td>${r.OTW}</td><td>${r.OTL}</td><td>${r.L}</td><td>${r.GF}</td><td>${r.GA}</td><td class="${r.GD>0?"pos":r.GD<0?"neg":""}">${r.GD>0?"+":""}${r.GD}</td><td class="pts">${r.PTS}</td></tr>`).join("")}</tbody></table></div></div>`}
+function standings(){let cutoff=standingsRound==="current"?null:standingsRound;let rows=calc(cutoff),grp=groups.find(x=>x[0]===tableKey);let roundLabel=cutoff?`после тура ${String(matchDays.indexOf(cutoff)+1).padStart(2,"0")} · ${cutoff.split("-").reverse().join(".")}`:"текущая";return `<div class="panel"><h2>Турнирная таблица <span style="color:var(--muted);font-size:12px;font-weight:500">(${roundLabel})</span></h2><div class="toolbar"><select id="tableSelect">${groups.map(g=>`<option value="${g[0]}" ${g[0]===tableKey?"selected":""}>${g[0]}</option>`).join("")}</select><select id="standingsRoundSelect"><option value="current" ${standingsRound==="current"?"selected":""}>Текущая таблица</option>${matchDays.map((d,i)=>`<option value="${d}" ${standingsRound===d?"selected":""}>После тура ${String(i+1).padStart(2,"0")} · ${d.split("-").reverse().join(".")}</option>`).join("")}</select></div><div class="tablewrap"><table><thead><tr><th>#</th><th style="text-align:left">Команда</th><th>GP</th><th>W</th><th>OTW</th><th>OTL</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>PTS</th></tr></thead><tbody>${sortRows(rows.filter(grp[1])).map((r,i)=>`<tr><td class="rank">${i+1}</td><td class="team"><span class="teamcell"><span class="table-logo"><img src="https://assets.nhle.com/logos/nhl/svg/${r.code}_dark.svg" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><span class="table-fallback">${r.code}</span></span><span class="teamname">${r.name}</span></span></td><td>${r.GP}</td><td>${r.W}</td><td>${r.OTW}</td><td>${r.OTL}</td><td>${r.L}</td><td>${r.GF}</td><td>${r.GA}</td><td class="${r.GD>0?"pos":r.GD<0?"neg":""}">${r.GD>0?"+":""}${r.GD}</td><td class="pts">${r.PTS}</td></tr>`).join("")}</tbody></table></div></div>`}
 function logo(code){let t=teamMap[code];let url=`https://assets.nhle.com/logos/nhl/svg/${code}_dark.svg`;return `<div class="side"><div class="logo-wrap"><img class="logo" src="${url}" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="fallback">${code}</span></div></div>`}
 
 function calendar(){
@@ -88,6 +88,9 @@ function render(){
 
   document.getElementById("content").innerHTML=
     page==="standings"?standings():calendar();
+
+  let sr=document.getElementById("standingsRoundSelect");
+  if(sr)sr.onchange=()=>{standingsRound=sr.value;render()};
 
   let ts=document.getElementById("tableSelect");
   if(ts)ts.onchange=()=>{
