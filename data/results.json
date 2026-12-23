@@ -4097,6 +4097,86 @@
       "source": "NHL API",
       "nhlGameId": 2026020589,
       "updatedAt": "2026-12-23"
+    },
+    "20262027-0597": {
+      "awayGoals": 2,
+      "homeGoals": 1,
+      "resultType": "OT",
+      "source": "NHL API",
+      "nhlGameId": 2026020590,
+      "updatedAt": "2026-12-23"
+    },
+    "20262027-0590": {
+      "awayGoals": 2,
+      "homeGoals": 5,
+      "resultType": "REG",
+      "source": "NHL API",
+      "nhlGameId": 2026020591,
+      "updatedAt": "2026-12-23"
+    },
+    "20262027-0595": {
+      "awayGoals": 2,
+      "homeGoals": 3,
+      "resultType": "REG",
+      "source": "NHL API",
+      "nhlGameId": 2026020592,
+      "updatedAt": "2026-12-23"
+    },
+    "20262027-0591": {
+      "awayGoals": 4,
+      "homeGoals": 3,
+      "resultType": "REG",
+      "source": "NHL API",
+      "nhlGameId": 2026020593,
+      "updatedAt": "2026-12-23"
+    },
+    "20262027-0594": {
+      "awayGoals": 3,
+      "homeGoals": 4,
+      "resultType": "OT",
+      "source": "NHL API",
+      "nhlGameId": 2026020594,
+      "updatedAt": "2026-12-23"
+    },
+    "20262027-0598": {
+      "awayGoals": 3,
+      "homeGoals": 6,
+      "resultType": "REG",
+      "source": "NHL API",
+      "nhlGameId": 2026020595,
+      "updatedAt": "2026-12-23"
+    },
+    "20262027-0600": {
+      "awayGoals": 3,
+      "homeGoals": 2,
+      "resultType": "OT",
+      "source": "NHL API",
+      "nhlGameId": 2026020596,
+      "updatedAt": "2026-12-23"
+    },
+    "20262027-0592": {
+      "awayGoals": 2,
+      "homeGoals": 5,
+      "resultType": "REG",
+      "source": "NHL API",
+      "nhlGameId": 2026020597,
+      "updatedAt": "2026-12-23"
+    },
+    "20262027-0593": {
+      "awayGoals": 9,
+      "homeGoals": 3,
+      "resultType": "REG",
+      "source": "NHL API",
+      "nhlGameId": 2026020598,
+      "updatedAt": "2026-12-23"
+    },
+    "20262027-0599": {
+      "awayGoals": 1,
+      "homeGoals": 3,
+      "resultType": "REG",
+      "source": "NHL API",
+      "nhlGameId": 2026020600,
+      "updatedAt": "2026-12-23"
     }
   }
 }
