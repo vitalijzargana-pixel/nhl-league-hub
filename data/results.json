@@ -4177,6 +4177,86 @@
       "source": "NHL API",
       "nhlGameId": 2026020600,
       "updatedAt": "2026-12-25"
+    },
+    "20262027-0606": {
+      "awayGoals": 1,
+      "homeGoals": 4,
+      "resultType": "REG",
+      "source": "NHL API",
+      "nhlGameId": 2026020601,
+      "updatedAt": "2026-12-27"
+    },
+    "20262027-0604": {
+      "awayGoals": 2,
+      "homeGoals": 5,
+      "resultType": "REG",
+      "source": "NHL API",
+      "nhlGameId": 2026020602,
+      "updatedAt": "2026-12-27"
+    },
+    "20262027-0603": {
+      "awayGoals": 1,
+      "homeGoals": 5,
+      "resultType": "REG",
+      "source": "NHL API",
+      "nhlGameId": 2026020603,
+      "updatedAt": "2026-12-27"
+    },
+    "20262027-0607": {
+      "awayGoals": 2,
+      "homeGoals": 3,
+      "resultType": "OT",
+      "source": "NHL API",
+      "nhlGameId": 2026020604,
+      "updatedAt": "2026-12-27"
+    },
+    "20262027-0605": {
+      "awayGoals": 2,
+      "homeGoals": 8,
+      "resultType": "REG",
+      "source": "NHL API",
+      "nhlGameId": 2026020606,
+      "updatedAt": "2026-12-27"
+    },
+    "20262027-0602": {
+      "awayGoals": 1,
+      "homeGoals": 3,
+      "resultType": "REG",
+      "source": "NHL API",
+      "nhlGameId": 2026020607,
+      "updatedAt": "2026-12-27"
+    },
+    "20262027-0611": {
+      "awayGoals": 3,
+      "homeGoals": 2,
+      "resultType": "REG",
+      "source": "NHL API",
+      "nhlGameId": 2026020608,
+      "updatedAt": "2026-12-27"
+    },
+    "20262027-0601": {
+      "awayGoals": 4,
+      "homeGoals": 6,
+      "resultType": "REG",
+      "source": "NHL API",
+      "nhlGameId": 2026020605,
+      "updatedAt": "2026-12-27"
+    },
+    "20262027-0609": {
+      "awayGoals": 1,
+      "homeGoals": 2,
+      "resultType": "REG",
+      "source": "NHL API",
+      "nhlGameId": 2026020609,
+      "updatedAt": "2026-12-27"
+    },
+    "20262027-0608": {
+      "awayGoals": 0,
+      "homeGoals": 4,
+      "resultType": "REG",
+      "source": "NHL API",
+      "nhlGameId": 2026020610,
+      "updatedAt": "2026-12-27"
     }
   }
 }
