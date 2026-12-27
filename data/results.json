@@ -4257,6 +4257,14 @@
       "source": "NHL API",
       "nhlGameId": 2026020610,
       "updatedAt": "2026-12-27"
+    },
+    "20262027-0618": {
+      "awayGoals": 1,
+      "homeGoals": 3,
+      "resultType": "REG",
+      "source": "NHL API",
+      "nhlGameId": 2026020612,
+      "updatedAt": "2026-12-27"
     }
   }
 }
