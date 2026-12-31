@@ -4457,6 +4457,38 @@
       "source": "NHL API",
       "nhlGameId": 2026020641,
       "updatedAt": "2026-12-31"
+    },
+    "20262027-0646": {
+      "awayGoals": 3,
+      "homeGoals": 6,
+      "resultType": "REG",
+      "source": "NHL API",
+      "nhlGameId": 2026020642,
+      "updatedAt": "2026-12-31"
+    },
+    "20262027-0642": {
+      "awayGoals": 5,
+      "homeGoals": 3,
+      "resultType": "REG",
+      "source": "NHL API",
+      "nhlGameId": 2026020643,
+      "updatedAt": "2026-12-31"
+    },
+    "20262027-0644": {
+      "awayGoals": 4,
+      "homeGoals": 1,
+      "resultType": "REG",
+      "source": "NHL API",
+      "nhlGameId": 2026020644,
+      "updatedAt": "2026-12-31"
+    },
+    "20262027-0649": {
+      "awayGoals": 8,
+      "homeGoals": 3,
+      "resultType": "REG",
+      "source": "NHL API",
+      "nhlGameId": 2026020645,
+      "updatedAt": "2026-12-31"
     }
   }
 }
